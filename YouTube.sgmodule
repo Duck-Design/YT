@@ -1,0 +1,18 @@
+#!name=YouTube Enhanced Personal
+#!desc=YouTube Personal Module
+#!author=Personal Edition
+#!version=2.0.0
+
+[Rule]
+AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,UDP)),REJECT
+AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,UDP)),REJECT
+
+[URL Rewrite]
+^https:\/\/(www|s)\.youtube\.com\/api\/stats\/ads _ reject-200
+^https:\/\/(www|s)\.youtube\.com\/(?:pagead|ptracking) _ reject-200
+
+[Script]
+YouTube.Response = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(?:browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch)(?:\?|$),requires-body=1,binary-body-mode=1,max-size=2097152,timeout=15,engine=jsc,script-path=https://raw.githubusercontent.com/USERNAME/YouTube-Enhanced/main/youtube.personal.js,argument="{\"lyricLang\":\"vi\",\"captionLang\":\"vi\",\"blockUpload\":true,\"blockImmersive\":true,\"blockShorts\":false,\"debug\":false}"
+
+[MITM]
+hostname = %APPEND%, *.googlevideo.com, youtubei.googleapis.com, www.youtube.com, s.youtube.com
